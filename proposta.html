@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página fora do Google: não aparece em buscas e não é linkada no site. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Proposta de Fotografia · Misael Gonçalves</title>
+<meta name="description" content="Proposta de fotografia de casamento preparada pelo Misael Gonçalves.">
+<meta property="og:title" content="Proposta de fotografia do seu casamento">
+<meta property="og:description" content="Preparada pelo Misael Gonçalves, fotógrafo de casamento.">
+<meta property="og:image" content="assets/fotos/hero.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..600&family=Italiana&family=Funnel+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .faixa-aviso{background:var(--areia);color:var(--tinta);font-size:12px;line-height:1.5;padding:10px var(--gutter);text-align:center;position:fixed;top:0;left:0;right:0;z-index:55}
+  .capa{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+  .capa .foto{position:absolute;inset:0;background:#2a2622}
+  .capa::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(10,9,8,.72),rgba(10,9,8,.15) 60%,rgba(10,9,8,.35))}
+  .capa .wrap{position:relative;z-index:3;padding-bottom:clamp(40px,7vw,90px)}
+  .capa h1{font-size:clamp(60px,11vw,190px);margin:16px 0 18px}
+  .capa .meta{display:flex;gap:28px;flex-wrap:wrap;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+
+  .carta{padding:var(--sec) 0}
+  .carta .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(32px,7vw,120px);align-items:start}
+  .carta h2{font-size:clamp(44px,5.6vw,86px);margin:0}
+  .carta p{font-size:18px;max-width:56ch}
+  .carta .assinatura{font-family:var(--f-display);font-style:italic;font-size:34px;margin-top:20px}
+  @media (max-width:860px){.carta .wrap{grid-template-columns:1fr}}
+
+  .sempre{background:var(--papel);padding:var(--sec) 0}
+  .sempre h2{font-size:clamp(40px,5vw,76px);margin:0 0 50px;max-width:14ch}
+  .sempre ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,60px)}
+  .sempre li{border-top:1px solid var(--linha);padding:22px 0 28px}
+  .sempre li strong{display:block;font-family:var(--f-caps);text-transform:uppercase;font-weight:400;font-size:24px;line-height:1.1;margin-bottom:8px}
+  .sempre li span{color:var(--tinta-suave);font-size:15px}
+  @media (max-width:860px){.sempre ul{grid-template-columns:1fr}}
+
+  .pacotes{padding:var(--sec) 0}
+  .pacotes-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:60px}
+  .pacotes-topo h2{font-size:clamp(48px,7vw,110px);margin:0}
+  .pac-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,28px);align-items:stretch}
+  .pac{display:flex;flex-direction:column;border:1px solid var(--linha);background:var(--papel)}
+  .pac.destaque{background:var(--noite);color:var(--papel);border-color:var(--noite)}
+  /* Foto inteira, no formato original (em pé), sem cortar */
+  .pac-opc{display:flex;gap:10px;align-items:flex-start;margin:-10px 0 22px;padding:14px;border:1px dashed var(--linha);cursor:pointer;font-size:14px;line-height:1.35}
+  .pac-opc input{margin:2px 0 0;accent-color:var(--tinta);width:16px;height:16px;flex:none}
+  .pac-opc small{display:block;font-size:12px;opacity:.7;margin-top:3px}
+  .pac-opc:has(input:checked){border-style:solid;border-color:var(--tinta)}
+  .pac-grid.cinco{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
+  .pac-grid.cinco .pac h3{font-size:clamp(30px,2.4vw,42px)}
+  @media (max-width:1180px){.pac-grid.cinco{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}}
+  .pac .foto{aspect-ratio:auto}
+  .pac .foto img{height:auto;display:block}
+  .pac-corpo{padding:clamp(20px,2vw,30px);display:flex;flex-direction:column;flex:1}
+  .pac-selo{font-size:10px;letter-spacing:.22em;text-transform:uppercase;min-height:14px;margin:0}
+  .pac h3{font-family:var(--f-display);font-weight:300;letter-spacing:-.02em;font-size:clamp(36px,3vw,48px);line-height:1;margin:10px 0 8px}
+  .pac .frase{font-size:14.5px;opacity:.75;margin:0 0 20px}
+  .pac .preco{font-family:var(--f-display);font-size:32px;margin:0 0 2px}
+  .pac .parcela{font-size:13px;opacity:.7;margin:0 0 20px}
+  .pac ul{list-style:none;margin:0 0 26px;padding:0;font-size:14.5px;flex:1}
+  .pac li{padding:9px 0;border-top:1px solid var(--linha)}
+  .pac li.forte{font-weight:400}
+  .pac.destaque li{border-color:rgba(244,241,236,.16)}
+  .pac .btn{align-self:stretch;padding:16px 20px}
+  .pac.destaque .btn{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+  .pac.destaque .btn:hover{background:transparent;color:var(--papel)}
+  /* Ouro antigo em tom pastel: o mais escolhido pelas noivas */
+  .pac.ouro{background:#dccca6;border-color:#cdb98c;color:var(--tinta)}
+  .pac.ouro .pac-selo{color:#6f5a2c;font-weight:500}
+  .pac.ouro li{border-color:rgba(111,90,44,.22)}
+  .pac.ouro .btn:hover{background:transparent;color:var(--tinta)}
+  @media (max-width:1200px){.pac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.pac-grid{grid-template-columns:1fr}}
+  .entrada{margin:0 0 40px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .entrada p{margin:0;max-width:62ch}
+  .entrada-links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .entrada-opc{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .entrada-opc input{width:16px;height:16px;margin:0;accent-color:var(--tinta)}
+  .entrada-opc small{opacity:.65}
+  .entrada strong{font-family:var(--f-display);font-weight:400;font-size:26px}
+
+  /* Calculadora */
+  .monte{background:var(--areia-clara);padding:var(--sec) 0}
+  .monte h2{font-size:clamp(48px,7vw,110px);margin:0 0 14px}
+  .monte .intro{max-width:56ch;color:var(--tinta-suave);margin:0 0 60px}
+  .calc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+  .bloco{margin-bottom:56px}
+  .bloco h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;margin:0 0 18px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .bloco h3 b{font-weight:400;color:var(--tinta-suave)}
+  .cards-pac{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .cards-pac .cartao{padding:18px}
+  .cards-pac .cartao strong{display:block;font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.05;margin-bottom:4px}
+  .escolha{margin:-10px 0 0;padding:18px 0 0}
+  .escolha .opcoes{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:0}
+
+  .sub-titulo{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta-suave);margin:30px 0 4px}
+  .adic{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;border-top:1px solid var(--linha);padding:16px 0}
+  .adic input[type=checkbox]{width:20px;height:20px;accent-color:var(--tinta);margin:0;cursor:pointer}
+  .adic input:disabled{cursor:not-allowed}
+  .adic .nome{font-size:16px;line-height:1.35;cursor:pointer}
+  .adic .nome small{display:block;font-size:13px;color:var(--tinta-suave)}
+  .adic .valor{font-size:15px;white-space:nowrap;text-align:right}
+  .adic.incluso .nome,.adic.incluso .valor,.adic.indisp .nome,.adic.indisp .valor{opacity:.5}
+  .tag-inc{display:inline-block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+  .qtd{grid-column:2/4;display:flex;align-items:center;margin-top:6px}
+  .qtd button{width:38px;height:38px;border:1px solid var(--tinta);background:transparent;cursor:pointer;font-size:18px;line-height:1}
+  .qtd button:disabled{opacity:.3;cursor:not-allowed}
+  .qtd output{min-width:44px;text-align:center;font-size:16px}
+  .qtd small{margin-left:12px;color:var(--tinta-suave);font-size:12px}
+
+  .km .campo{max-width:420px;margin:0}
+  .km-info{font-size:13px;color:var(--tinta-suave);margin:12px 0 0}
+  .hosp{margin-top:14px;font-size:14px;border-left:2px solid var(--destaque);padding:6px 0 6px 14px}
+
+  .pag{grid-template-columns:1fr}
+  .pag .cartao{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .pag .cartao b{font-weight:400;font-family:var(--f-display);font-size:22px}
+
+  .resumo{position:sticky;top:100px;background:var(--papel);padding:clamp(22px,2.6vw,36px);border:1px solid var(--linha)}
+  .resumo h3{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;margin:0 0 18px}
+  .resumo ul{list-style:none;margin:0;padding:0;font-size:14.5px}
+  .resumo li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--linha)}
+  .resumo li span:last-child{white-space:nowrap}
+  .resumo li.sub{color:var(--tinta-suave);font-size:13px}
+  .resumo .vazio{color:var(--tinta-suave);font-size:14px;margin:0}
+  .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--tinta);margin-top:12px;padding-top:16px}
+  .total span:first-child{font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+  .total strong{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,3.4vw,46px);line-height:1}
+  .resumo .forma{font-size:14px;margin:14px 0 22px;color:var(--tinta-suave)}
+  .resumo .btn{width:100%}
+  .resumo .obs{font-size:12px;color:var(--tinta-suave);margin:14px 0 0}
+  .barra-total{display:none}
+  @media (max-width:960px){
+    .calc{grid-template-columns:1fr}
+    .resumo{position:static}
+    .barra-total{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--noite);color:var(--papel);padding:12px var(--gutter);justify-content:space-between;align-items:center;gap:12px;transform:translateY(100%);transition:transform .35s var(--ease)}
+    .barra-total.on{transform:none}
+    .barra-total strong{font-family:var(--f-display);font-weight:400;font-size:26px}
+    .barra-total a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:10px 14px}
+  }
+
+  /* A frase do post: fundo preto, serifa, palavras-chave em negrito */
+  .frase-post{background:#0a0a0a;color:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;padding:clamp(70px,8vw,120px) var(--gutter)}
+  .frase-post p{font-family:var(--f-display);font-weight:300;font-size:clamp(24px,3.3vw,50px);line-height:1.32;letter-spacing:-.005em;margin:0 0 clamp(18px,2vw,28px)}
+  .frase-post b{font-weight:600;color:#fff}
+  .frase-post em{font-style:italic}
+  .frase-post span{font-family:var(--f-texto);font-size:clamp(11px,.9vw,14px);color:rgba(255,255,255,.4);letter-spacing:.02em}
+  .frase-post span b{color:rgba(255,255,255,.75);font-weight:500}
+  @media (max-width:560px){.frase-post p{font-size:clamp(19px,5.4vw,24px)}}
+
+  /* Galeria curta (colagem solta) */
+  .destaques{background:#0a0a0a;color:rgba(255,255,255,.72);padding:var(--sec) 0 clamp(40px,5vw,70px)}
+  .destaques .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,56px)}
+  .destaques h2{color:#fff;font-size:clamp(34px,4.4vw,64px);margin:0}
+  .destaques .cab p{max-width:360px;margin:0;font-size:15px;line-height:1.6}
+  .trilho{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);scroll-padding:0 var(--gutter);scrollbar-width:none;outline:none}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho figure{flex:none;margin:0;scroll-snap-align:start}
+  .trilho img{height:min(76svh,740px);width:auto;aspect-ratio:2/3;object-fit:cover;display:block;background:#1a1a1a}
+  .trilho .larga img{aspect-ratio:3/2}
+  .trilho-pe{display:flex;justify-content:space-between;align-items:center;margin-top:44px;color:rgba(255,255,255,.45)}
+  .trilho-setas{display:flex;gap:8px}
+  .trilho-setas button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+  .trilho-setas button:hover{background:#fff;color:#0a0a0a}
+  @media (max-width:760px){.trilho img{height:60svh}.trilho .larga img{height:auto;width:86vw}.trilho .larga{align-self:center}.trilho-setas{display:none}}
+  /* Proposta mais fluida: menos espaço vazio entre as seções */
+  main{--sec:clamp(44px,5vw,76px)}
+  /* Carta: foto à esquerda, texto no meio, vídeo do Misael Gonçalves à direita */
+  @media (min-width:861px){.intro-l .grid{grid-template-columns:3.4fr .45fr 4fr .3fr 3.4fr}}
+  /* Vídeo colado no texto, do mesmo tamanho da foto da esquerda, subindo um pouco */
+  .carta-video{grid-column:5/6;margin:calc(var(--sec) * -.7) 0 0;align-self:start;position:relative;z-index:2}
+  .carta-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--areia-clara);transition:filter 1.2s var(--ease)}
+  @media (max-width:860px){
+    .carta-video{grid-column:1;margin:28px 0 0;width:100%}
+  }
+  .galeria-p{padding:var(--sec) 0 0}
+  .galeria-p .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+  .galeria-p h2{font-size:clamp(34px,4.4vw,64px);margin:0}
+  .gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.6vw,24px);align-items:start}
+  .gal .foto:nth-child(1){grid-column:1/5;aspect-ratio:4/5}
+  .gal .foto:nth-child(2){grid-column:5/9;aspect-ratio:4/5;margin-top:12vw}
+  .gal .foto:nth-child(3){grid-column:9/13;aspect-ratio:4/3;margin-top:4vw}
+  .gal .foto:nth-child(4){grid-column:1/5;grid-row:2;aspect-ratio:auto;margin-top:-6vw}
+  .gal .foto:nth-child(4) img{height:auto;display:block} /* foto inteira: não corta o vestido */
+  .gal .foto:nth-child(5){grid-column:5/10;grid-row:2;aspect-ratio:3/2;margin-top:5vw}
+  /* Noiva no altar: maior, na mesma linha das outras duas, desencontrada (sem crescer para baixo) */
+  .gal .foto:nth-child(6){grid-column:10/13;grid-row:2;aspect-ratio:2/3;margin-top:-3vw}
+  @media (max-width:760px){
+    .gal{grid-template-columns:1fr 1fr}
+    .gal .foto:nth-child(n){grid-column:auto;grid-row:auto;margin-top:0;aspect-ratio:4/5}
+    .gal .foto:nth-child(4){aspect-ratio:auto}    .gal .foto:nth-child(3),.gal .foto:nth-child(5){grid-column:1/3;aspect-ratio:3/2}
+  }
+
+  /* Condições de pagamento */
+  .condicoes{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha)}
+  .condicoes div{padding:24px 24px 24px 0;border-bottom:1px solid var(--linha)}
+  .condicoes div + div{padding-left:24px;border-left:1px solid var(--linha)}
+  .condicoes b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:6px}
+  .condicoes span{font-size:14px;color:var(--tinta-suave)}
+  @media (max-width:760px){.condicoes{grid-template-columns:1fr}.condicoes div + div{padding-left:0;border-left:0}}
+  .pac .pix{font-size:13px;margin:-14px 0 20px;opacity:.85}
+
+  /* Modo direto: um pacote só */
+  .pac-grid.um{grid-template-columns:minmax(0,1fr);max-width:1100px}
+  .pac-grid.um .pac{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  @media (max-width:760px){.pac-grid.um .pac{grid-template-columns:1fr}}
+  .ver-todos{margin-top:28px}
+  .ajustar{background:var(--areia-clara);padding:clamp(50px,7vw,100px) 0}
+  .ajustar .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .ajustar h2{font-size:clamp(34px,4.4vw,64px);margin:0}
+  .ajustar p{margin:8px 0 0;max-width:52ch;color:var(--tinta-suave)}
+
+  .reserva{padding:var(--sec) 0}
+  .reserva .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,120px)}
+  .reserva h2{font-size:clamp(44px,5.6vw,86px);margin:0}
+  .reserva ol{margin:0;padding-left:20px;font-size:17px}
+  .reserva li{margin-bottom:14px}
+  @media (max-width:860px){.reserva .wrap{grid-template-columns:1fr}}
+  .cta-final{background:#0a0a0a;color:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(70px,8vw,120px) var(--gutter)}
+  .cta-final > div{max-width:760px}
+  .cta-final .mini{color:rgba(255,255,255,.5);letter-spacing:.24em;margin:0 0 26px}
+  .cta-final h2{color:#fff;font-size:clamp(40px,5.6vw,88px);line-height:.95;margin:0 0 clamp(28px,3vw,44px)}
+  .cta-texto{font-size:clamp(15px,1.25vw,18px);line-height:1.7;max-width:56ch;margin:0 auto 18px}
+  .cta-texto.forte{color:#fff}
+  .cta-final .cta-bt{margin-top:clamp(20px,2.4vw,34px);background:#dccca6;border-color:#dccca6;color:#1a1612;padding:22px 38px}
+  .cta-final .cta-bt:hover{background:transparent;color:#dccca6}
+  .cta-passo{font-size:13px;color:rgba(255,255,255,.55);margin:18px 0 0}
+  .cta-duvida{font-size:13px;margin:30px 0 0}
+  .cta-duvida a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+  .cta-validade{margin:38px 0 0!important}
+</style>
+</head>
+<body>
+
+<div class="faixa-aviso" id="faixa" hidden>Rascunho: valores com reajuste proposto de cerca de 10% sobre a tabela 2024-2025, aguardando confirmação de Misael Gonçalves.</div>
+
+<header class="topo topo-l">
+  <a class="marca" href="index.html">Misael Gonçalves<span>Fotografia</span></a>
+  <button class="bt-menu bt-ham" type="button"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+</header>
+
+<main>
+<!-- CAPA no estilo Laurence Gibbs -->
+<section class="capa-l" data-escuro>
+  <figure class="foto" data-foto="proposta-capa"><img src="assets/fotos/proposta-capa.webp" alt="Casal em retrato em preto e branco" fetchpriority="high"></figure>
+  <h1 class="caps">Proposta de fotografia<br><span id="casal">para o seu casamento</span></h1>
+  <div class="capa-rodape mini"><span id="meta-data">Casamento</span><span id="validade-txt">Válida por <span id="validade">7</span> dias</span></div>
+</section>
+
+<!-- A FRASE (mesma arte do post do Instagram de 27/08/2026) -->
+<section class="frase-post" data-escuro>
+  <div class="revela">
+    <p>A <b>fotografia de casamento</b><br>não é para o <b>dia</b> do casamento.<br>Ela é para <b>todos os dias</b> que <em>virão</em>,<br>quando aquele <b>instante</b> não puder<br>mais ser <b>vivido</b>, <em>apenas lembrado</em>,<br>através das <b>fotos que permanecerão</b>.</p>
+    <span><b>@misael</b>cgoncalves</span>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section class="intro-l">
+  <div class="grid">
+    <figure class="foto r-45 revela" data-foto="proposta-intro"><img src="assets/fotos/proposta-intro.webp" alt="Momento de emoção em um casamento" loading="lazy"></figure>
+    <div class="txt revela">
+      <h2 class="caps" id="carta-titulo">Obrigado por<br>pensarem em mim</h2>
+      <p id="carta-p1">Antes dos pacotes, um convite: imaginem esse dia daqui a vinte anos. As fotos serão o único lugar onde ele continua acontecendo.</p>
+      <p id="carta-p2">Aquele frio na barriga antes de entrar. As lágrimas que insistem em cair mesmo com a maquiagem impecável. O abraço apertado da mãe antes da entrada. O olhar de quem está esperando no altar. É isso que eu fotografo há mais de 14 anos, pensando com cuidado e carinho cada detalhe e momento que você irá querer se lembrar.</p>
+      <p id="carta-nota" hidden></p>
+      <p class="caps" style="font-size:30px;margin-top:26px">Misael Gonçalves</p>
+    </div>
+    <figure class="carta-video revela">
+      <video id="video-misael" muted loop playsinline preload="none" poster="assets/fotos/misael-video-capa.webp" aria-label="Misael Gonçalves fotografando um casamento">
+        <source src="assets/fotos/misael-video.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
+
+<!-- DESTAQUES: faixa escura com rolagem lateral (fotos escolhidas pelo Misael Gonçalves) -->
+<section class="destaques" data-escuro>
+  <div class="wrap cab revela">
+    <h2 class="display">Cada casamento,<br><em>uma história só dele.</em></h2>
+    <p>Luz, lugar e gente diferentes a cada vez. O cuidado é sempre o mesmo: estar no lugar certo quando o momento acontece, sem pedir que ele se repita.</p>
+  </div>
+  <div class="trilho" id="trilho" tabindex="0" aria-label="Fotos de casamentos, role para o lado">
+    <figure class="larga"><img src="assets/fotos/dest-1.webp" alt="Saída dos noivos sob pétalas em frente à capela" loading="lazy"></figure>
+    <figure><img src="assets/fotos/dest-2.webp" alt="Noiva de costas sob árvore iluminada à noite" loading="lazy"></figure>
+    <figure><img src="assets/fotos/dest-3.webp" alt="Casal abraçado entre flores brancas, véu ao vento" loading="lazy"></figure>
+    <figure class="larga"><img src="assets/fotos/dest-4.webp" alt="Convidados na cerimônia ao ar livre diante da capela" loading="lazy"></figure>
+    <figure><img src="assets/fotos/dest-5.webp" alt="Casal na porta da igreja com o véu ao vento" loading="lazy"></figure>
+    <figure><img src="assets/fotos/dest-6.webp" alt="Noiva entre colunas de um salão histórico" loading="lazy"></figure>
+    <figure><img src="assets/fotos/dest-7.webp" alt="Noiva diante da mesa de doces decorada" loading="lazy"></figure>
+    <figure><img src="assets/fotos/dest-8.webp" alt="Noiva diante do altar, em preto e branco" loading="lazy"></figure>
+  </div>
+  <div class="wrap trilho-pe"><span class="mini">Arraste para o lado</span><span class="trilho-setas"><button type="button" data-dir="-1" aria-label="Fotos anteriores">&larr;</button><button type="button" data-dir="1" aria-label="Próximas fotos">&rarr;</button></span></div>
+</section>
+
+<!-- O QUE TODA PROPOSTA TEM -->
+<section class="sempre">
+  <div class="wrap">
+    <h2 class="display revela">O que não muda, <em>seja qual for a escolha</em></h2>
+    <ul class="revela">
+      <li><strong>Misael Gonçalves no seu casamento</strong><span>Não existe segunda equipe. Quem fotografa o casamento de vocês é o Misael Gonçalves, do primeiro olhar à última dança.</span></li>
+      <li><strong>Sempre dois fotógrafos</strong><span>Dois olhares ao mesmo tempo: enquanto um acompanha a entrada da noiva, o outro está no rosto de quem espera no altar.</span></li>
+      <li><strong>Cerimônia completa</strong><span>Da entrada dos padrinhos à saída dos noivos, fotografada por inteiro e de dois ângulos.</span></li>
+      <li><strong>Um casamento por dia</strong><span>Quando a data é de vocês, ela deixa de existir para qualquer outro casal.</span></li>
+      <li><strong>Todas as fotos editadas</strong><span>Cada imagem tratada uma a uma, em alta resolução para imprimir em qualquer tamanho.</span></li>
+      <li><strong>Equipamento reserva</strong><span>Câmeras, lentes e cópias de segurança em dobro. Um casamento não tem segunda chance.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALERIA CURTA -->
+<section class="galeria-p">
+  <div class="wrap">
+    <div class="cab revela">
+      <h2 class="caps">Momentos únicos,<br>emoções eternas</h2>
+      <p class="mini paren">Casamentos reais</p>
+    </div>
+    <div class="gal">
+      <figure class="foto revela"><img src="assets/fotos/prop-g1.webp" alt="Noiva no altar de uma igreja, em preto e branco" loading="lazy"></figure>
+      <figure class="foto revela"><img src="assets/fotos/prop-g2.webp" alt="Noiva sentada com o buquê antes da cerimônia" loading="lazy"></figure>
+      <figure class="foto revela"><img src="assets/fotos/prop-g3.webp" alt="Noiva e madrinhas rindo no making of" loading="lazy"></figure>
+      <figure class="foto revela"><img width="900" height="1284" src="assets/fotos/prop-g4.webp" alt="Noiva com vestido de cauda longa no jardim" loading="lazy"></figure>
+      <figure class="foto revela"><img src="assets/fotos/prop-g5.webp" alt="Casal dançando e brindando na festa, em preto e branco" loading="lazy"></figure>
+      <figure class="foto revela"><img width="1300" height="1950" src="assets/fotos/prop-g6.webp" alt="Noiva com véu de renda no altar, em preto e branco" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PACOTES DESCRITIVOS (preenchidos pelo JavaScript a partir da configuração) -->
+<section class="pacotes" id="pacotes">
+  <div class="wrap">
+    <div class="pacotes-topo revela">
+      <h2 class="display">Formas de<br><em>contar o dia.</em></h2>
+      <p class="muted" style="max-width:340px;margin:0">Mais do que técnica e talento, é ver o que os outros não veem. O olhar e o cuidado são os mesmos em todas. O que muda é quanto dessa história vocês vão poder tocar, folhear e mostrar daqui a vinte anos.</p>
+    </div>
+    <!-- Essencial: linha de texto simples, sem foto, antes dos cartões -->
+    <div class="entrada revela" id="entrada"></div>
+    <div class="pac-grid" id="pac-grid"></div>
+    <p class="ver-todos" id="ver-todos" hidden><a class="link-linha" href="#pacotes">Ver as outras opções de pacote</a></p>
+    <div class="condicoes revela" id="condicoes"></div>
+  </div>
+</section>
+
+<!-- No modo direto, a calculadora fica guardada atrás deste convite -->
+<section class="ajustar" id="ajustar" hidden>
+  <div class="wrap">
+    <div>
+      <h2 class="display">Quer deixar <em>com a cara de vocês?</em></h2>
+      <p>Troque a base, acrescente ensaios, álbuns e quadros e veja o valor mudar na hora.</p>
+    </div>
+    <a class="btn vazado" href="#monte" id="abre-monte">Personalizar a proposta <span class="seta">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- MONTE O SEU -->
+<section class="monte" id="monte">
+  <div class="wrap">
+    <p class="mini paren">Proposta personalizada</p>
+    <h2 class="display">Monte <em>o seu.</em></h2>
+    <p class="intro">Escolha uma base, acrescente o que fizer sentido e veja o valor na hora. No final, a proposta vai pronta para o meu WhatsApp e eu confirmo tudo com vocês.</p>
+
+    <div class="calc">
+      <div>
+        <div class="bloco">
+          <h3>1. Base <b>escolha uma</b></h3>
+          <div class="opcoes cards-pac" id="calc-pacotes" role="radiogroup" aria-label="Pacote base"></div>
+          <div class="escolha" id="escolha" hidden></div>
+        </div>
+
+        <div class="bloco">
+          <h3>2. Adicionais <b>opcionais</b></h3>
+          <div id="calc-adic"></div>
+        </div>
+
+        <div class="bloco km">
+          <h3>3. Deslocamento</h3>
+          <label class="campo"><span>Distância de Patos de Minas até o casamento <i>(km, só ida)</i></span><input id="km" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          <p class="km-info" id="km-info"></p>
+          <p class="hosp" id="hosp" hidden></p>
+        </div>
+
+        <div class="bloco">
+          <h3>4. Forma de pagamento</h3>
+          <div class="opcoes pag" id="calc-pag" role="radiogroup" aria-label="Forma de pagamento"></div>
+        </div>
+      </div>
+
+      <aside class="resumo" id="resumo" aria-live="polite">
+        <h3>Resumo da proposta</h3>
+        <p class="vazio" id="vazio">Escolha uma base para começar.</p>
+        <ul id="linhas"></ul>
+        <div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+        <p class="forma" id="forma"></p>
+        <button class="btn" type="button" id="enviar">Enviar no WhatsApp <span class="seta">&rarr;</span></button>
+        <p class="obs">Sujeito à confirmação da data. Proposta válida por <span class="val-dias">7</span> dias. Prazos e etapas descritos em contrato.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="reserva" id="reserva">
+  <div class="wrap">
+    <h2 class="display revela">Como reservar <em>a data.</em></h2>
+    <div class="revela">
+      <ol>
+        <li>Vocês me enviam a proposta escolhida pelo WhatsApp.</li>
+        <li>Eu confirmo a disponibilidade e envio o contrato.</li>
+        <li>Com o contrato assinado e o primeiro pagamento feito, a data é de vocês. Antes disso, ela continua aberta para outros casais.</li>
+      </ol>
+      <p class="muted" style="margin-top:28px">Um casamento só acontece uma vez, e eu fotografo um único casamento por dia. Quando a data de vocês é reservada, ela sai da agenda.</p>
+      <p style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#" id="quero-reservar" hidden>Quero reservar a data <span class="seta">&rarr;</span></a><a class="btn vazado" data-zap="Olá, Misael! Recebi a proposta e tenho uma dúvida." href="#">Tirar uma dúvida</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAMADA FINAL: imaginação do futuro, o dia que não se repete, um passo simples -->
+<section class="cta-final" data-escuro>
+  <div class="revela">
+    <p class="mini">Um último convite</p>
+    <h2 class="display">Daqui a vinte anos,<br><em>vocês vão abrir esse álbum.</em></h2>
+    <p class="cta-texto">E vão sentir tudo de novo: o frio na barriga, o olhar no altar, o abraço da mãe, a pista cheia. O dia passa em poucas horas. O que fica são as fotos.</p>
+    <p class="cta-texto forte">Eu fotografo um único casamento por dia. Enquanto a data de vocês não está reservada, outro casal pode escolhê-la.</p>
+    <a class="btn cta-bt" href="#" id="cta-final">Quero garantir a nossa data <span class="seta">&rarr;</span></a>
+    <p class="cta-passo">Leva um minuto: é só me mandar uma mensagem. Eu confirmo a disponibilidade e cuido do resto.</p>
+    <p class="cta-duvida">Ainda em dúvida entre dois pacotes? <a data-zap="Olá, Misael Gonçalves! Vi a proposta e queria ajuda para escolher o pacote." href="#">Me chama que eu ajudo a escolher</a>.</p>
+    <p class="mini cta-validade" id="cta-validade"></p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" data-escuro>
+  <div class="rodape-cols">
+    <p class="mini"><span>Estúdio</span>Patos de Minas, MG<br>Atendimento com hora marcada</p>
+    <p class="mini"><span>Siga</span><a data-insta href="#">Instagram</a></p>
+    <p class="mini"><span>Converse</span><a data-zap="Olá, Misael! Vim pela proposta." href="#">WhatsApp</a></p>
+    <p class="mini"><span>Proposta</span><a href="#monte">Montar a minha</a></p>
+  </div>
+  <p class="rodape-nome display" aria-hidden="true">Misael Gonçalves</p>
+  <div class="rodape-fim mini"><span>© <span data-ano></span> Misael Gonçalves</span><span>Proposta confidencial</span></div>
+</footer>
+
+<div class="barra-total" id="barra"><div><small style="display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7">Total</small><strong id="barra-total">R$ 0,00</strong></div><a href="#resumo">Ver resumo</a></div>
+
+<script src="assets/js/site.js"></script>
+<script>
+/* =========================================================
+   TABELA DE PREÇOS E REGRAS DA CALCULADORA
+   Pacotes e pagamento: valores passados pelo Misael (dez/2026).
+   Para mudar um valor, troque só o número aqui.
+   "confirmado: false" mostra uma faixa de rascunho no topo.
+   ========================================================= */
+const PROPOSTA = {
+  confirmado: true,
+  validadeDias: 7,
+
+  // Ordem de exibição = do maior para o menor (ancoragem de preço).
+  // album: qual álbum do casamento já vem no pacote ("viena", "fineart", "europeu", "nacional" ou "nenhum").
+  // inclui: adicionais que já vêm no pacote (aparecem marcados como "Incluso").
+  pacotes: [
+    {
+      id: "diamond", nome: "Diamond Lapidado", preco: 15700,
+      selo: "A obra completa",
+      frase: "Para quem sabe que o casamento é a única história que merece ser contada inteira: o antes, o durante e o depois, na linha Fine Art, com um quadro para a parede de casa.",
+      foto: "assets/fotos/pac-diamond.webp",
+      gatilho: "Ancoragem: o maior valor vem primeiro",
+      album: "fineart",
+      escolha: { titulo: "No Diamond, vocês escolhem o ensaio extra", opcoes: [
+        { id: "pos", nome: "Ensaio pós-casamento", desc: "Com o vestido, depois da festa", inclui: "posWedding" },
+        { id: "civil", nome: "Civil ou noivado", desc: "A cobertura de um desses dias", inclui: "outroEvento" }
+      ]},
+      itens: ["<b>Álbum Fine Art 40x30 cm</b> do casamento", "Álbum Fine Art 30x30 cm do ensaio", "Box em madeira e vidro", "<b>Quadro em tela de pintura 100x70 cm</b>", "Ensaio pós-casamento, ou cobertura do civil ou do noivado", "Ensaio pré-wedding, 350 fotos editadas", "Making of do noivo e depois da noiva", "Cerimônia completa e festa sem limite de horário", "1.200 fotos editadas do casamento", "Dois fotógrafos, com Misael Gonçalves à frente"],
+      inclui: { makingOf: 1, preWedding: 1, box: 1 }
+    },
+    {
+      id: "exclusive", nome: "Exclusive", preco: 11600, recomendado: true,
+      selo: "Recomendado por Misael Gonçalves",
+      frase: "Dois álbuns, o do casamento em Fine Art e o do ensaio, guardados juntos em um box duplo. O que vocês vão abrir a cada aniversário de casamento.",
+      foto: "assets/fotos/pac-exclusive.webp",
+      gatilho: "Escolha guiada: o recomendado",
+      album: "fineart",
+      itens: ["<b>Álbum Fine Art 35x35 cm</b> do casamento", "Álbum do ensaio 25x25 cm", "Box duplo para os dois álbuns", "Ensaio pré-wedding, 350 fotos editadas", "Making of do noivo e depois da noiva", "Cerimônia completa e <b>festa sem limite de horário</b>", "1.200 fotos editadas do casamento", "Dois fotógrafos, com Misael Gonçalves à frente"],
+      inclui: { makingOf: 1, preWedding: 1, box: 1 }
+    },
+    {
+      id: "supreme", nome: "Supreme", preco: 8800, ouro: true,
+      selo: "O mais escolhido pelas noivas",
+      frase: "Do primeiro olhar à última dança, sem olhar o relógio, com o ensaio que deixa vocês à vontade diante da câmera e o álbum europeu.",
+      foto: "assets/fotos/pac-supreme.webp",
+      gatilho: "Romance: o ensaio antes do dia",
+      album: "europeu",
+      itens: ["Making of do noivo e depois da noiva", "Cerimônia completa", "<b>Festa sem limite de horário</b>", "1.000 fotos editadas do casamento", "Ensaio pré-wedding, 300 fotos editadas", "<b>Álbum europeu 30x30 cm</b>, 40 páginas, 70 fotos", "Dois fotógrafos, com Misael Gonçalves à frente"],
+      inclui: { makingOf: 1, preWedding: 1 }
+    },
+    {
+      id: "premium", nome: "Premium", preco: 7497,
+      selo: "",
+      frase: "Do frio na barriga do making of às seis horas de festa, com um presente à escolha de vocês.",
+      foto: "assets/fotos/pac-premium.webp",
+      gatilho: "Autonomia: o casal escolhe o presente",
+      album: "nenhum",
+      escolha: { titulo: "No Premium, vocês escolhem um presente", opcoes: [
+        { id: "preWedding", nome: "Ensaio pré-wedding", desc: "O ensaio do casal antes do casamento", inclui: "preWedding" },
+        { id: "album", nome: "Álbum 25x25 cm", desc: "40 páginas, 70 fotos", album: "nacional" }
+      ]},
+      itens: ["<b>À escolha:</b> ensaio pré-wedding ou álbum 25x25 cm, 40 páginas, 70 fotos", "Making of da noiva", "Cerimônia completa", "6 horas de festa", "1.000 fotos editadas do casamento", "Dois fotógrafos, com Misael Gonçalves à frente"],
+      inclui: { makingOf: 1 }
+    },
+    {
+      id: "essencial", nome: "Essencial", preco: 6397, vitrine: false,
+      selo: "Para começar",
+      foto: "assets/fotos/pac-essencial.webp",
+      frase: "Para um casamento mais intimista: a cerimônia completa e uma festa menor, com cada abraço e cada brinde guardados.",
+      album: "nenhum",
+      itens: ["Cerimônia completa", "<b>Festa intimista, com 4 horas de cobertura</b>", "Até 2 horas extras de festa, se quiserem", "Dois fotógrafos: Misael Gonçalves e um segundo fotógrafo", "800 fotos editadas, em arquivo digital"],
+      // Caixinha no cartão para somar um adicional (usa o preço da lista de adicionais)
+      opcional: { id: "makingOf", nome: "Adicionar o making of da noiva" },
+      inclui: {}
+    }
+  ],
+
+  // grupo: separa a lista. max: quantidade máxima (botões + e −).
+  adicionais: [
+    { grupo: "Tempo de festa" },
+    // preco: null = "a combinar" (não soma no total). soPacotes: só aparece liberado nesses pacotes.
+    { id: "horaExtra", nome: "Hora extra de festa", desc: "Até 2 horas além das 4 de recepção", preco: null, max: 2, unidade: "hora", plural: "horas", soPacotes: ["essencial"], notaIndisp: "Só no Essencial. Nos outros pacotes o tempo de festa já está definido" },
+    { grupo: "Ensaios e dias extras" },
+    { id: "makingOf",    nome: "Making of", desc: "Os preparativos, o vestido, a família antes da cerimônia", preco: 660 },
+    { id: "saveTheDate", nome: "Mini-sessão Save the Date", desc: "Cerca de 1h20, para o convite", preco: 940 },
+    { id: "preWedding",  nome: "Ensaio pré-wedding", desc: "Cerca de 4 horas, em qualquer cidade", preco: 1650 },
+    { id: "posWedding",  nome: "Ensaio pós-wedding, trash the dress", desc: "Cerca de 4 horas, em qualquer cidade", preco: 1870 },
+    { id: "outroEvento", nome: "Noivado, civil ou chá", desc: "Por evento", preco: 1100, max: 3, unidade: "evento" },
+    { id: "civilRecepcao", nome: "Civil com recepção simples", desc: "", preco: 1650 },
+    { grupo: "Álbuns e objetos" },
+    { id: "upgradeFineart", nome: "Upgrade do álbum para Fine Art Europeu", desc: "Encadernação feita na Europa", preco: 1100, precisaAlbum: ["nacional", "europeu"] },
+    { id: "albumFineart", nome: "Álbum extra Fine Art Europeu", desc: "30x30, 40 páginas", preco: 2720, max: 2, unidade: "álbum", plural: "álbuns" },
+    { id: "albumNacional", nome: "Álbum extra nacional", desc: "30x30, 40 páginas", preco: 1620, max: 2, unidade: "álbum", plural: "álbuns" },
+    { id: "miniAlbum",   nome: "Mini álbum com box para as mães", desc: "Réplica do álbum de vocês", preco: 590, max: 2, unidade: "álbum", plural: "álbuns" },
+    { id: "box",         nome: "Box em madeira com tampa de vidro ou tecido nobre", desc: "", preco: 590 },
+    { id: "poster",      nome: "Pôster emoldurado 120x90 cm", desc: "Moldura de 10 cm", preco: 680, max: 3, unidade: "pôster", plural: "pôsteres" },
+    { id: "canvas",      nome: "Quadro luxo em canvas 100x70 cm", desc: "Tela de pintura. No Diamond, um já vem incluso; aqui são quadros extras", preco: 900, max: 3, unidade: "quadro", plural: "quadros" }
+  ],
+
+  deslocamento: {              // [CONFIRMAR] regras de deslocamento
+    cidadeBase: "Patos de Minas",
+    kmGratis: 20,              // até aqui não cobra
+    valorKm: 1.5,              // por km rodado
+    idaEVolta: true,           // cobra a distância duas vezes
+    cobraSoExcedente: true,    // cobra só o que passar dos km grátis
+    hospedagemAcimaKm: 150     // acima disso, hospedagem a combinar
+  },
+
+  pagamento: [
+    // desconto: 0.05 = 5% a menos no Pix.
+    { id: "pix",  nome: "Pix", desconto: 0.05, desc: "5% de desconto à vista" },
+    { id: "6x",   nome: "6x sem juros", parcelas: 6, juros: 0, desc: "Parcelado, sem acréscimo" },
+    // juros: acréscimo total do parcelado (ex.: 0.10 = 10% a mais no total).
+    // Enquanto estiver null, o site mostra "até 12x com juros" sem calcular a parcela.
+    { id: "12x",  nome: "Até 12x", parcelas: 12, jurosMes: 0.01, desc: "Com juros de 1% ao mês" }
+  ]
+};
+
+(function () {
+  const P = PROPOSTA, R = UTIL.reais;
+  const $ = (s) => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const ADIC = P.adicionais.filter((a) => a.id);
+
+  /* Personalização pelo link (o gerador-proposta.html monta isso sozinho):
+     proposta.html?casal=Ana %26 Pedro&data=2027-05-15&pacote=exclusive
+       &modo=direto  → versão para quem já foi atendida no WhatsApp (sem calculadora aberta)
+       &so=1         → mostra só o pacote indicado, com link para ver os outros
+       &ate=2026-12-08 → data de validade
+       &nota=texto   → recado pessoal na carta */
+  const casal = params.get("casal");
+  const direto = params.get("modo") === "direto";
+  if (casal) { $("#casal").textContent = "para " + casal; document.title = "Proposta para " + casal + " · Misael Gonçalves"; }
+  const dataP = params.get("data");
+  const dataBR = (s) => new Date(s + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+  if (dataP && /^\d{4}-\d{2}-\d{2}$/.test(dataP)) $("#meta-data").textContent = dataBR(dataP);
+  document.querySelectorAll("#validade,.val-dias").forEach((e) => (e.textContent = P.validadeDias));
+  const ate = params.get("ate");
+  if (ate && /^\d{4}-\d{2}-\d{2}$/.test(ate)) {
+    $("#validade-txt").textContent = "Válida até " + dataBR(ate);
+    document.querySelectorAll(".val-dias").forEach((e) => (e.parentNode.innerHTML = e.parentNode.innerHTML.replace(/válida por <span class="val-dias">\d+<\/span> dias/i, "válida até " + dataBR(ate))));
+  }
+  if (!P.confirmado) {
+    $("#faixa").hidden = false;
+    const desce = () => { document.querySelector(".topo").style.top = $("#faixa").offsetHeight + "px"; };
+    desce(); window.addEventListener("resize", desce);
+  }
+
+  const pacoteLink = params.get("pacote");
+  const indicado = P.pacotes.find((p) => p.id === pacoteLink) || null;
+  const soUm = direto && indicado && params.get("so") === "1";
+
+  /* ---------- Carta no modo direto ---------- */
+  if (direto) {
+    document.body.classList.add("direto");
+    $("#carta-titulo").innerHTML = "Como<br>combinamos";
+    $("#carta-p1").textContent = (casal ? casal + ", obrigado" : "Obrigado") + " pela conversa. Aqui está, com calma, tudo o que combinamos" + (indicado ? ". Deixei em destaque o " + indicado.nome + ", porque é o que melhor guarda o dia que vocês me descreveram." : ".");
+    $("#carta-p2").textContent = "Um casamento só acontece uma vez: como fotografo um único casamento por dia, enquanto a data de vocês não está reservada, ela segue aberta na agenda.";
+    const nota = (params.get("nota") || "").trim().slice(0, 600);
+    if (nota) { $("#carta-nota").textContent = nota; $("#carta-nota").hidden = false; }
+    $("#monte").hidden = true;
+    $("#ajustar").hidden = false;
+    $("#quero-reservar").hidden = false;
+  }
+  const abreMonte = () => { $("#monte").hidden = false; $("#ajustar").hidden = true; };
+  document.addEventListener("click", (e) => { if (e.target.closest('a[href="#monte"]')) abreMonte(); });
+
+  /* ---------- Pagamento ---------- */
+  const cent = (v) => Math.round(v * 100) / 100;
+  // Sem juros: arredonda normal (ex.: 11.600 / 6 = 1.933,33). Com juros: arredonda para cima.
+  // jurosMes: tabela Price (parcela fixa), ex.: 0.01 = 1% ao mês.
+  const valorParcela = (v, f) => f.jurosMes
+    ? Math.ceil(+((v * f.jurosMes / (1 - Math.pow(1 + f.jurosMes, -f.parcelas))) * 100).toFixed(6)) / 100
+    : (f.juros ? Math.ceil : Math.round)(+((v * (1 + (f.juros || 0)) / f.parcelas) * 100).toFixed(6)) / 100;
+  const pagPix = P.pagamento.find((f) => f.desconto);
+  const pagSem = P.pagamento.find((f) => f.parcelas && f.juros === 0);
+  const pagCom = P.pagamento.find((f) => f.parcelas && f.juros !== 0);
+  const comTxt = (v) => !pagCom ? "" : !(pagCom.jurosMes || pagCom.juros) ? "ou até " + pagCom.parcelas + "x com juros" : "ou " + pagCom.parcelas + "x de " + R(valorParcela(v, pagCom)) + " com juros";
+  const parcelaTxt = (v) => [pagSem ? "ou " + pagSem.parcelas + "x de " + R(valorParcela(v, pagSem)) + " sem juros" : "", comTxt(v)].filter(Boolean).join(", ");
+  const pixTxt = (v) => pagPix ? R(cent(v * (1 - pagPix.desconto))) + " no Pix (" + Math.round(pagPix.desconto * 100) + "% de desconto)" : "";
+
+  $("#condicoes").innerHTML =
+    (pagPix ? `<div><b>${Math.round(pagPix.desconto * 100)}% off no Pix</b><span>Desconto para pagamento à vista</span></div>` : "") +
+    (pagSem ? `<div><b>${pagSem.parcelas}x sem juros</b><span>O valor do pacote dividido, sem acréscimo</span></div>` : "") +
+    (pagCom ? `<div><b>Até ${pagCom.parcelas}x</b><span>${pagCom.jurosMes ? "Com juros de " + (pagCom.jurosMes * 100).toLocaleString("pt-BR") + "% ao mês" : "Com juros"}</span></div>` : "");
+
+  /* ---------- Cartões descritivos ---------- */
+  const mostrar = soUm ? [indicado] : P.pacotes.filter((p) => p.vitrine !== false || p === indicado);
+  /* Adicional opcional dentro do cartão (ex.: making of da noiva no Essencial) */
+  const adicDe = (id) => P.adicionais.find((a) => a.id === id);
+  const opcionalHtml = (p) => {
+    const a = p.opcional && adicDe(p.opcional.id);
+    if (!a) return "";
+    return `<label class="pac-opc"><input type="checkbox" data-opc="${a.id}"><span>${p.opcional.nome}<small>+ ${R(a.preco)}</small></span></label>`;
+  };
+  const opcMarcado = (el) => { const c = el && el.closest(".pac"); const cb = c && c.querySelector("[data-opc]"); return cb && cb.checked ? adicDe(cb.dataset.opc) : null; };
+  document.addEventListener("change", (e) => {
+    const cb = e.target.closest("[data-opc]");
+    if (!cb) return;
+    const c = cb.closest(".pac"), p = P.pacotes.find((x) => x.id === c.dataset.pac);
+    const v = p.preco + (cb.checked ? adicDe(cb.dataset.opc).preco : 0);
+    c.querySelector(".preco").textContent = R(v);
+    c.querySelector(".parcela").textContent = parcelaTxt(v);
+    c.querySelector(".pix").textContent = pixTxt(v);
+  });
+  const cartao = (p) => {
+    const dest = indicado ? p === indicado : p.recomendado;
+    const selo = direto && p === indicado ? "Pensado para vocês" : p.selo;
+    const ouro = p.ouro && !dest; // ouro antigo: "o mais escolhido" (o destaque escuro tem prioridade)
+    const bt = direto
+      ? `<a class="btn${dest || ouro ? "" : " vazado"}" href="#" data-reserva="${p.id}">Quero este pacote <span class="seta">&rarr;</span></a>`
+      : `<a class="btn${dest || ouro ? "" : " vazado"}" href="#monte" data-escolhe="${p.id}">Começar por este <span class="seta">&rarr;</span></a>`;
+    return `
+    <article class="pac revela${dest ? " destaque" : ""}${ouro ? " ouro" : ""}" data-pac="${p.id}">
+      <figure class="foto" data-gatilho="${p.gatilho || ""}"><img src="${p.foto}" alt="Casamento, pacote ${p.nome}" loading="lazy"></figure>
+      <div class="pac-corpo">
+        <p class="pac-selo">${selo}</p>
+        <h3>${p.nome}</h3>
+        <p class="frase">${p.frase}</p>
+        <p class="preco">${R(p.preco)}</p>
+        <p class="parcela">${parcelaTxt(p.preco)}</p>
+        <p class="pix">${pixTxt(p.preco)}</p>
+        <ul>${p.itens.map((i) => "<li>" + i + "</li>").join("")}</ul>
+        ${opcionalHtml(p)}
+        ${bt}
+      </div>
+    </article>`;
+  };
+  const desenhaCartoes = (lista) => {
+    $("#pac-grid").innerHTML = lista.map(cartao).join("");
+    $("#pac-grid").classList.toggle("um", lista.length === 1);
+    $("#pac-grid").classList.toggle("cinco", lista.length === 5);
+    $("#pac-grid").style.gridTemplateColumns = lista.length > 1 && lista.length < 4 ? "repeat(auto-fit,minmax(min(100%,260px),1fr))" : "";
+    // Os cartões são criados depois do site.js, então precisam do próprio "revelar ao rolar".
+    const novos = $("#pac-grid").querySelectorAll(".revela");
+    if (desenhaCartoes.feito || !("IntersectionObserver" in window)) novos.forEach((el) => el.classList.add("ok"));
+    else {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ok"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+      novos.forEach((el) => io.observe(el));
+    }
+    desenhaCartoes.feito = true;
+  };
+  desenhaCartoes(mostrar);
+  const ent = P.pacotes.find((p) => p.vitrine === false && !mostrar.includes(p));
+  const linhaEssencial = (p) => {
+    const a = p.opcional && adicDe(p.opcional.id);
+    const itens = p.itens.map((i) => i.replace(/<[^>]+>/g, "")).join(", ");
+    return `<p><strong>${p.nome}</strong> · ${p.frase} ${itens}. ${R(p.preco)}.</p>
+      <span class="entrada-links">${a ? `<label class="entrada-opc"><input type="checkbox" id="entrada-opc" value="${a.id}"> Com making of da noiva <small>+ ${R(a.preco)}</small></label>` : ""}<a class="link-linha" href="#monte" data-escolhe="${p.id}">Começar por este</a></span>`;
+  };
+  if (ent && !soUm) $("#entrada").innerHTML = linhaEssencial(ent);
+  else $("#entrada").hidden = true;
+  if (soUm) {
+    $("#ver-todos").hidden = false;
+    $("#ver-todos a").addEventListener("click", (e) => {
+      e.preventDefault();
+      desenhaCartoes(P.pacotes.filter((p) => p.vitrine !== false || p === indicado));
+      const e2 = P.pacotes.find((p) => p.vitrine === false && p !== indicado);
+      if (e2) { $("#entrada").innerHTML = linhaEssencial(e2); $("#entrada").hidden = false; }
+      $("#ver-todos").hidden = true;
+    });
+  }
+
+  /* Reserva direta (modo direto): mensagem curta para o WhatsApp do Misael */
+  const msgReserva = (p, extra) => {
+    const t = [p ? "Olá, Misael! Vi a proposta e queremos seguir com o pacote *" + p.nome + "* (" + R(p.preco) + ")." : "Olá, Misael! Vi a proposta e queremos garantir a nossa data."];
+    if (p && extra) t.push("*Com:* " + extra.nome + " (+ " + R(extra.preco) + "), total " + R(p.preco + extra.preco));
+    if (casal) t.push("*Casal:* " + casal);
+    if (dataP) t.push("*Data:* " + $("#meta-data").textContent);
+    t.push("", "Como fazemos para reservar a data?");
+    return t.join("\n");
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-reserva]");
+    if (a) { e.preventDefault(); const ex = opcMarcado(a); UTIL.abrirZap(msgReserva(P.pacotes.find((p) => p.id === a.dataset.reserva), ex && { nome: "Making of da noiva", preco: ex.preco })); }
+  });
+  $("#quero-reservar").addEventListener("click", (e) => { e.preventDefault(); UTIL.abrirZap(msgReserva(indicado)); });
+  $("#cta-final").addEventListener("click", (e) => { e.preventDefault(); UTIL.abrirZap(msgReserva(indicado)); });
+  $("#cta-validade").textContent = "Proposta " + $("#validade-txt").textContent.replace(/^V/, "v");
+
+  /* ---------- Calculadora: monta os campos ---------- */
+  $("#calc-pacotes").innerHTML = P.pacotes.map((p) => `
+    <label class="opcao"><input type="radio" name="pacote" value="${p.id}"><span class="cartao"><strong>${p.nome}</strong><small>${R(p.preco)}</small></span></label>`).join("");
+
+  $("#calc-adic").innerHTML = P.adicionais.map((a) => a.grupo ? `<p class="sub-titulo">${a.grupo}</p>` : `
+    <div class="adic" data-id="${a.id}">
+      <input type="checkbox" id="ad-${a.id}">
+      <label class="nome" for="ad-${a.id}">${a.nome}${a.desc ? "<small>" + a.desc + "</small>" : ""}<small class="nota-indisp" hidden></small></label>
+      <span class="valor">${a.preco == null ? "A combinar" : R(a.preco) + (a.max ? " / " + a.unidade : "")}</span>
+      ${a.max ? `<div class="qtd" hidden><button type="button" data-menos aria-label="Diminuir ${a.nome}">&minus;</button><output aria-live="polite">1</output><button type="button" data-mais aria-label="Aumentar ${a.nome}">+</button><small>máximo ${a.max}</small></div>` : ""}
+    </div>`).join("");
+
+  $("#calc-pag").innerHTML = P.pagamento.map((p) => `
+    <label class="opcao"><input type="radio" name="pag" value="${p.id}"><span class="cartao"><span>${p.nome}<small>${p.desc}</small></span><b data-pagval="${p.id}">&nbsp;</b></span></label>`).join("");
+
+  /* ---------- Estado ---------- */
+  const est = { pacote: null, escolha: null, adic: {}, km: 0, pag: null };
+  ADIC.forEach((a) => (est.adic[a.id] = 0));
+
+  const pac = () => P.pacotes.find((p) => p.id === est.pacote);
+  const opcaoEscolhida = () => { const p = pac(); return p && p.escolha ? p.escolha.opcoes.find((o) => o.id === est.escolha) : null; };
+  const incluido = (id) => {
+    const p = pac(); if (!p) return false;
+    if (p.inclui[id]) return true;
+    const o = opcaoEscolhida();
+    return !!(o && o.inclui === id);
+  };
+  const albumDoPacote = () => { const p = pac(); if (!p) return "nenhum"; const o = opcaoEscolhida(); return (o && o.album) || p.album; };
+  // Estado de cada adicional: "livre", "incluso" ou "indisp" (não se aplica)
+  const situacao = (a) => {
+    if (incluido(a.id)) return "incluso";
+    if (a.soPacotes && !(pac() && a.soPacotes.includes(pac().id))) return "indisp";
+    if (a.precisaAlbum) {
+      const al = albumDoPacote();
+      if (al === "fineart" || al === "viena") return "incluso";
+      if (!a.precisaAlbum.includes(al)) return "indisp";
+    }
+    return "livre";
+  };
+
+  function desloc() {
+    const D = P.deslocamento, km = Math.max(0, Math.floor(est.km || 0));
+    if (km <= D.kmGratis) return { valor: 0, km, cobrado: 0, hosp: false };
+    const base = D.cobraSoExcedente ? km - D.kmGratis : km;
+    const cobrado = base * (D.idaEVolta ? 2 : 1);
+    return { valor: Math.round(cobrado * D.valorKm * 100) / 100, km, cobrado, hosp: km > D.hospedagemAcimaKm };
+  }
+
+  function calcula() {
+    const linhas = [];
+    const p = pac();
+    if (p) linhas.push({ nome: "Pacote " + p.nome, valor: p.preco, tipo: "pacote" });
+    ADIC.forEach((a) => {
+      const q = est.adic[a.id];
+      if (q > 0) linhas.push({ nome: a.nome + (a.max ? " (" + q + " " + (q > 1 ? (a.plural || a.unidade + "s") : a.unidade) + ")" : ""), valor: a.preco == null ? 0 : a.preco * q, combinar: a.preco == null, tipo: "adic" });
+    });
+    const d = desloc();
+    if (d.valor > 0) linhas.push({ nome: "Deslocamento (" + d.km + " km)", valor: d.valor, tipo: "desloc" });
+    const total = Math.round(linhas.reduce((s, l) => s + l.valor, 0) * 100) / 100;
+    return { linhas, total, d };
+  }
+
+  function valoresPag(total) {
+    const out = {};
+    P.pagamento.forEach((f) => {
+      if (f.desconto) { const v = cent(total * (1 - f.desconto)); out[f.id] = { curto: R(v), texto: "Pix à vista com " + Math.round(f.desconto * 100) + "% de desconto: " + R(v) + " (de " + R(total) + ")", final: v, rotuloTotal: "Total no Pix" }; }
+      else if (f.parcelas && f.juros === 0) { const pr = valorParcela(total, f); out[f.id] = { curto: f.parcelas + "x " + R(pr), texto: f.parcelas + "x de " + R(pr) + " sem juros", final: total }; }
+      else if (f.parcelas && f.jurosMes) { const pr = valorParcela(total, f); const fim = cent(pr * f.parcelas); out[f.id] = { curto: f.parcelas + "x " + R(pr), texto: f.parcelas + "x de " + R(pr) + " (juros de " + (f.jurosMes * 100).toLocaleString("pt-BR") + "% ao mês, total parcelado " + R(fim) + ")", final: fim, rotuloTotal: "Total parcelado" }; }
+      else if (f.parcelas && f.juros == null) { out[f.id] = { curto: "até " + f.parcelas + "x", texto: "Parcelado em até " + f.parcelas + "x com juros (valor da parcela confirmado por Misael Gonçalves)", final: total, rotuloTotal: "Total antes dos juros" }; }
+      else if (f.parcelas) { const pr = valorParcela(total, f); const fim = cent(pr * f.parcelas); out[f.id] = { curto: f.parcelas + "x " + R(pr), texto: f.parcelas + "x de " + R(pr) + " com juros (total parcelado " + R(fim) + ")", final: fim }; }
+    });
+    return out;
+  }
+
+  /* ---------- Desenha tudo a partir do estado ---------- */
+  function render() {
+    const p = pac();
+
+    // Escolha do presente (Premium)
+    const esc = $("#escolha");
+    if (p && p.escolha) {
+      if (!p.escolha.opcoes.some((o) => o.id === est.escolha)) est.escolha = p.escolha.opcoes[0].id;
+      if (esc.dataset.pac !== p.id) {
+        esc.innerHTML = `<p class="sub-titulo" style="margin-top:0">${p.escolha.titulo}</p><div class="opcoes" role="radiogroup">` +
+          p.escolha.opcoes.map((o) => `<label class="opcao"><input type="radio" name="escolha" value="${o.id}"><span class="cartao">${o.nome}<small>${o.desc}</small></span></label>`).join("") + "</div>";
+        esc.dataset.pac = p.id;
+      }
+      esc.querySelector('input[value="' + est.escolha + '"]').checked = true;
+      esc.hidden = false;
+    } else { est.escolha = null; esc.hidden = true; esc.dataset.pac = ""; }
+
+    // Adicionais: incluso / indisponível / quantidades / limites
+    ADIC.forEach((a) => {
+      const box = document.querySelector('.adic[data-id="' + a.id + '"]');
+      const cb = box.querySelector("input");
+      const lab = box.querySelector(".nome");
+      const tag = lab.querySelector(".tag-inc");
+      const nota = lab.querySelector(".nota-indisp");
+      const qtd = box.querySelector(".qtd");
+      const sit = situacao(a);
+      box.classList.toggle("incluso", sit === "incluso");
+      box.classList.toggle("indisp", sit === "indisp");
+      if (sit !== "livre") est.adic[a.id] = 0;
+      if (sit === "incluso") { if (!tag) lab.insertAdjacentHTML("beforeend", '<span class="tag-inc">Incluso</span>'); }
+      else if (tag) tag.remove();
+      nota.hidden = sit !== "indisp";
+      nota.textContent = sit === "indisp" ? (a.notaIndisp || "Disponível quando o pacote tem álbum nacional ou europeu padrão") : "";
+      cb.disabled = sit !== "livre";
+      cb.checked = sit === "incluso" || est.adic[a.id] > 0;
+      if (qtd) {
+        qtd.hidden = !(sit === "livre" && est.adic[a.id] > 0);
+        qtd.querySelector("output").textContent = est.adic[a.id] || 1;
+        qtd.querySelector("[data-menos]").disabled = est.adic[a.id] <= 1;
+        qtd.querySelector("[data-mais]").disabled = est.adic[a.id] >= a.max;
+      }
+    });
+
+    const { linhas, total, d } = calcula();
+    $("#linhas").innerHTML = linhas.map((l) => "<li><span>" + l.nome + "</span><span>" + (l.combinar ? "a combinar" : R(l.valor)) + "</span></li>").join("");
+    if (p) {
+      const o = opcaoEscolhida();
+      const extras = [];
+      if (o) extras.push("Escolha do pacote: " + o.nome);
+      const incl = ADIC.filter((a) => situacao(a) === "incluso" && !a.precisaAlbum).map((a) => a.nome);
+      if (incl.length) extras.push("Já incluso: " + incl.join("; "));
+      extras.forEach((t) => $("#linhas").insertAdjacentHTML("beforeend", '<li class="sub"><span>' + t + "</span><span></span></li>"));
+    }
+    $("#vazio").hidden = !!p;
+    $("#total").textContent = R(total);
+    $("#barra-total").textContent = R(total);
+
+    // Deslocamento
+    const D = P.deslocamento;
+    $("#km-info").textContent = d.km === 0
+      ? "Até " + D.kmGratis + " km de " + D.cidadeBase + " não há custo de deslocamento."
+      : d.valor === 0 ? "Dentro da área sem custo de deslocamento."
+      : (D.cobraSoExcedente ? (d.km - D.kmGratis) + " km além dos " + D.kmGratis + " gratuitos" : d.km + " km") + (D.idaEVolta ? ", ida e volta: " + d.cobrado + " km" : "") + " × " + R(D.valorKm) + " = " + R(d.valor);
+    $("#hosp").hidden = !d.hosp;
+    $("#hosp").textContent = "Acima de " + D.hospedagemAcimaKm + " km, a hospedagem da equipe é combinada à parte e não está somada aqui.";
+
+    // Pagamento
+    const vp = valoresPag(total);
+    P.pagamento.forEach((f) => { document.querySelector('[data-pagval="' + f.id + '"]').textContent = total > 0 ? vp[f.id].curto : ""; });
+    $("#forma").textContent = est.pag && total > 0 ? vp[est.pag].texto : total > 0 ? "Escolha a forma de pagamento." : "";
+    if (!est.pacote) $("#barra").classList.remove("on");
+  }
+
+  /* ---------- Eventos ---------- */
+  const escolhePacote = (id) => {
+    const r = document.querySelector('input[name="pacote"][value="' + id + '"]');
+    if (!r) return;
+    r.checked = true; est.pacote = id; render();
+  };
+  $("#calc-pacotes").addEventListener("change", (e) => escolhePacote(e.target.value));
+  $("#escolha").addEventListener("change", (e) => { if (e.target.name === "escolha") { est.escolha = e.target.value; render(); } });
+  $("#calc-pag").addEventListener("change", (e) => { est.pag = e.target.value; render(); });
+  $("#calc-adic").addEventListener("change", (e) => {
+    if (e.target.type !== "checkbox") return;
+    const id = e.target.closest(".adic").dataset.id;
+    est.adic[id] = e.target.checked ? 1 : 0;
+    render();
+  });
+  $("#calc-adic").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const id = b.closest(".adic").dataset.id;
+    const a = ADIC.find((x) => x.id === id);
+    est.adic[id] = Math.min(a.max, Math.max(1, est.adic[id] + (b.hasAttribute("data-mais") ? 1 : -1)));
+    render();
+  });
+  $("#km").addEventListener("input", (e) => { est.km = Math.max(0, parseFloat(e.target.value) || 0); render(); });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-escolhe]");
+    if (!a) return;
+    escolhePacote(a.dataset.escolhe);
+    const ex = opcMarcado(a); // caixinha marcada no cartão já entra na calculadora
+    const cbLinha = a.closest(".entrada") && a.closest(".entrada").querySelector("#entrada-opc");
+    const id = ex ? ex.id : (cbLinha && cbLinha.checked ? cbLinha.value : null); // caixinha da linha do Essencial
+    if (id) { est.adic[id] = 1; render(); }
+  });
+
+  const pre = params.get("pacote");
+  if (pre && P.pacotes.some((p) => p.id === pre)) escolhePacote(pre);
+
+  // Barra de total no celular: aparece enquanto a calculadora está na tela
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => $("#barra").classList.toggle("on", en.isIntersecting && est.pacote !== null), { threshold: 0.05 }).observe($("#monte"));
+  }
+
+  /* ---------- WhatsApp ---------- */
+  function mensagem() {
+    const { linhas, total, d } = calcula();
+    const vp = valoresPag(total);
+    const p = pac(), o = opcaoEscolhida();
+    const t = ["Olá, Misael! Montei nossa proposta pelo site.", ""];
+    if (casal) t.push("*Casal:* " + casal);
+    if (dataP) t.push("*Data:* " + $("#meta-data").textContent);
+    if (casal || dataP) t.push("");
+    t.push("*Pacote:* " + p.nome + " (" + R(p.preco) + ")");
+    if (o) t.push("*Escolha do pacote:* " + o.nome);
+    const ad = linhas.filter((l) => l.tipo === "adic");
+    if (ad.length) { t.push("", "*Adicionais:*"); ad.forEach((l) => t.push("• " + l.nome + ": " + (l.combinar ? "a combinar" : R(l.valor)))); }
+    const incl = ADIC.filter((a) => situacao(a) === "incluso" && !a.precisaAlbum).map((a) => a.nome);
+    if (incl.length) t.push("", "_Já incluso no pacote: " + incl.join("; ") + "_");
+    t.push("", "*Deslocamento:* " + (d.km ? d.km + " km, " + (d.valor ? R(d.valor) : "sem custo") : "sem custo"));
+    if (d.hosp) t.push("_Hospedagem da equipe a combinar_");
+    t.push("", "*Forma de pagamento:* " + vp[est.pag].texto);
+    t.push("", "*" + (vp[est.pag].rotuloTotal || "TOTAL").toUpperCase() + ": " + R(vp[est.pag].final) + "*");
+    return t.join("\n");
+  }
+  window.__mensagemProposta = () => (est.pacote && est.pag ? mensagem() : null); // usado nos testes
+
+  $("#enviar").addEventListener("click", () => {
+    if (!est.pacote) { $("#calc-pacotes").scrollIntoView({ behavior: "smooth", block: "center" }); $("#vazio").textContent = "Escolha uma base primeiro."; return; }
+    if (!est.pag) { $("#calc-pag").scrollIntoView({ behavior: "smooth", block: "center" }); $("#forma").textContent = "Escolha a forma de pagamento para enviar."; return; }
+    UTIL.abrirZap(mensagem());
+  });
+
+  render();
+})();
+</script>
+<script>
+/* Vídeo da carta: só carrega e toca quando aparece na tela; pausa ao sair (leve no celular) */
+(function () {
+  const v = document.getElementById("video-misael");
+  if (!v) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { v.preload = "auto"; const p = v.play(); if (p) p.catch(() => {}); }
+    else v.pause();
+  }), { rootMargin: "120px 0px" }).observe(v);
+})();
+/* Setas da faixa de destaques */
+(function () {
+  const t = document.getElementById("trilho");
+  if (!t) return;
+  document.querySelectorAll(".trilho-setas button").forEach((b) =>
+    b.addEventListener("click", () => t.scrollBy({ left: +b.dataset.dir * t.clientWidth * 0.8, behavior: "smooth" }))
+  );
+})();
+</script>
+</body>
+</html>

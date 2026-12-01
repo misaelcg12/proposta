@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Ferramenta interna de Misael Gonçalves: fora do Google e sem link no site. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Gerar proposta · Misael Gonçalves</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..400;1,6..72,200..400&family=Italiana&family=Funnel+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:var(--papel)}
+  .ger{max-width:760px;margin:0 auto;padding:clamp(40px,8vw,100px) var(--gutter) 80px}
+  .ger h1{font-size:clamp(40px,6vw,72px);margin:10px 0 12px}
+  .ger .intro{color:var(--tinta-suave);margin:0 0 44px;max-width:56ch}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  @media (max-width:640px){.duas{grid-template-columns:1fr}}
+  .saida{margin-top:20px;border-top:1px solid var(--tinta);padding-top:26px}
+  .saida h2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;margin:0 0 12px}
+  .link-box{display:block;width:100%;font:14px/1.45 var(--f-texto);background:#fff;border:1px solid var(--linha);padding:14px;word-break:break-all;min-height:70px;resize:vertical}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 34px}
+  .msg-box{min-height:120px}
+  .ok-copia{font-size:12px;color:var(--tinta-suave);margin:0;min-height:18px}
+  .opcoes.compacta{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+</style>
+</head>
+<body>
+<main class="ger">
+  <p class="mini paren">Uso interno</p>
+  <h1 class="display">Gerar <em>proposta.</em></h1>
+  <p class="intro">Para a noiva que você já atendeu no WhatsApp. Preencha, copie o link e mande. A proposta abre com o nome do casal, a data, o pacote em destaque e um botão para ela responder direto para você.</p>
+
+  <form id="f" autocomplete="off">
+    <div class="duas">
+      <label class="campo"><span>Nome da noiva ou do casal <i>(opcional)</i></span><input name="casal" placeholder="Ana ou Ana & Pedro"></label>
+      <label class="campo"><span>Data do casamento <i>(opcional)</i></span><input name="data" type="date"></label>
+    </div>
+
+    <p class="grupo-titulo">Pacote em destaque</p>
+    <div class="opcoes compacta" role="radiogroup">
+      <label class="opcao"><input type="radio" name="pacote" value="" checked><span class="cartao">Nenhum<small>Mostra todos iguais</small></span></label>
+      <label class="opcao"><input type="radio" name="pacote" value="diamond"><span class="cartao">Diamond<small>R$ 15.700</small></span></label>
+      <label class="opcao"><input type="radio" name="pacote" value="exclusive"><span class="cartao">Exclusive<small>R$ 11.600</small></span></label>
+      <label class="opcao"><input type="radio" name="pacote" value="supreme"><span class="cartao">Supreme<small>R$ 8.800</small></span></label>
+      <label class="opcao"><input type="radio" name="pacote" value="premium"><span class="cartao">Premium<small>R$ 7.497</small></span></label>
+      <label class="opcao"><input type="radio" name="pacote" value="essencial"><span class="cartao">Essencial<small>R$ 6.397</small></span></label>
+    </div>
+
+    <p class="grupo-titulo">O que ela vê</p>
+    <div class="opcoes compacta" role="radiogroup">
+      <label class="opcao"><input type="radio" name="so" value="" checked><span class="cartao">Todos os pacotes<small>O escolhido fica em destaque</small></span></label>
+      <label class="opcao"><input type="radio" name="so" value="1"><span class="cartao">Só o pacote escolhido<small>Com link para ver os outros</small></span></label>
+    </div>
+
+    <div class="duas">
+      <label class="campo"><span>Validade <i>(dias)</i></span><input name="dias" type="number" min="1" max="60" value="7" inputmode="numeric"></label>
+      <label class="campo"><span>WhatsApp da noiva <i>(opcional)</i></span><input name="fone" type="tel" placeholder="(34) 99999-9999" inputmode="tel"></label>
+    </div>
+    <label class="campo"><span>Recado pessoal na proposta <i>(opcional)</i></span><textarea name="nota" maxlength="600" placeholder="Ex.: Como falamos, a capela fica linda no fim da tarde. Deixei o ensaio pré-wedding pensado para a fazenda da família."></textarea></label>
+  </form>
+
+  <section class="saida">
+    <h2>Link da proposta</h2>
+    <textarea class="link-box" id="link" readonly></textarea>
+    <div class="acoes">
+      <button class="btn" type="button" id="copiar">Copiar link</button>
+      <a class="btn vazado" id="abrir" href="#" target="_blank" rel="noopener">Ver como ela vai ver</a>
+    </div>
+
+    <h2>Mensagem para o WhatsApp</h2>
+    <textarea class="link-box msg-box" id="msg"></textarea>
+    <div class="acoes">
+      <a class="btn" id="zap" href="#" target="_blank" rel="noopener">Abrir no WhatsApp <span class="seta">&rarr;</span></a>
+      <button class="btn vazado" type="button" id="copiar-msg">Copiar mensagem</button>
+    </div>
+    <p class="ok-copia" id="ok" aria-live="polite"></p>
+  </section>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  const f = document.getElementById("f");
+  const $ = (id) => document.getElementById(id);
+  let msgEditada = false;
+  const fone = f.elements.fone;
+  if (window.UTIL && UTIL.mascaraFone) UTIL.mascaraFone(fone);
+
+  const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+  function gera() {
+    const v = Object.fromEntries(new FormData(f));
+    const p = new URLSearchParams();
+    if (v.casal.trim()) p.set("casal", v.casal.trim());
+    if (v.data) p.set("data", v.data);
+    if (v.pacote) p.set("pacote", v.pacote);
+    p.set("modo", "direto");
+    if (v.pacote && v.so) p.set("so", "1");
+    const dias = Math.max(1, Math.min(60, parseInt(v.dias, 10) || 7));
+    const ate = new Date(); ate.setDate(ate.getDate() + dias); p.set("ate", iso(ate));
+    if (v.nota.trim()) p.set("nota", v.nota.trim());
+    const base = new URL("proposta.html", location.href).href;
+    const link = base + "?" + p.toString().replace(/\+/g, "%20");
+    $("link").value = link;
+    $("abrir").href = link;
+
+    if (!msgEditada) {
+      const primeiro = (v.casal.split(/\s*(?:&|\be\b)\s*/i)[0] || "").trim();
+      $("msg").value = (primeiro ? "Oi, " + primeiro + "! " : "Oi! ") +
+        "Como combinamos, preparei com todo o cuidado a proposta de fotografia do casamento de vocês. Está tudo descrito, com os valores e as formas de pagamento:\n\n" + link +
+        "\n\nComo fotografo um único casamento por dia, a data só fica reservada com o contrato assinado. A proposta vale por " + dias + " dias. Qualquer dúvida, é só me chamar por aqui.\n\nMisael Gonçalves";
+    } else {
+      $("msg").value = $("msg").value.replace(/https?:\/\/\S*proposta\.html\S*/, link);
+    }
+    atualizaZap();
+  }
+  function atualizaZap() {
+    const num = fone.value.replace(/\D/g, "");
+    const dest = num.length >= 10 ? "55" + num : "";
+    $("zap").href = "https://wa.me/" + dest + "?text=" + encodeURIComponent($("msg").value);
+  }
+  async function copia(txt, aviso) {
+    try { await navigator.clipboard.writeText(txt); }
+    catch (e) { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    $("ok").textContent = aviso;
+    setTimeout(() => ($("ok").textContent = ""), 2500);
+  }
+
+  f.addEventListener("input", gera);
+  f.addEventListener("change", gera);
+  $("msg").addEventListener("input", () => { msgEditada = true; atualizaZap(); });
+  $("copiar").addEventListener("click", () => copia($("link").value, "Link copiado."));
+  $("copiar-msg").addEventListener("click", () => copia($("msg").value, "Mensagem copiada."));
+  gera();
+})();
+</script>
+</body>
+</html>
